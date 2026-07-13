@@ -1,0 +1,609 @@
+/*==============================
+RESET
+==============================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Consolas,monospace;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+body{
+    background:#000;
+    transition:1.5s;
+    overflow-x:hidden;
+}
+
+/*==============================
+MATRIX
+==============================*/
+
+#matrix{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:1;
+}
+
+#flash{
+    position:fixed;
+    inset:0;
+    background:#fff;
+    opacity:0;
+    pointer-events:none;
+    z-index:999;
+}
+
+/*==============================
+TERMINAL
+==============================*/
+
+#terminal{
+
+    position:absolute;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:5;
+
+}
+
+.terminal-window{
+
+    width:900px;
+
+    max-width:92%;
+
+    min-height:500px;
+
+    border:2px solid #00ff66;
+
+    border-radius:14px;
+
+    overflow:hidden;
+
+    background:rgba(0,0,0,.65);
+
+    backdrop-filter:blur(8px);
+
+    box-shadow:
+
+    0 0 20px #00ff66,
+
+    inset 0 0 20px rgba(0,255,100,.25);
+
+}
+
+.title-bar{
+
+    height:45px;
+
+    background:#021f08;
+
+    border-bottom:2px solid #00ff66;
+
+    display:flex;
+
+    align-items:center;
+
+    padding-left:20px;
+
+    color:#00ff66;
+
+    font-weight:bold;
+
+}
+
+#terminalText{
+
+    padding:30px;
+
+    color:#00ff66;
+
+    font-size:22px;
+
+    line-height:40px;
+
+    text-shadow:0 0 8px #00ff66;
+
+    white-space:pre-line;
+
+}
+
+/*==============================
+ROMANTIC PAGE
+==============================*/
+
+#birthdayPage{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100vw;
+    height:100vh;
+
+    display:none;
+
+    flex-direction:column;
+
+    justify-content:flex-start;
+
+    align-items:center;
+
+    background:#071938;
+
+    overflow-y:auto;
+    overflow-x:hidden;
+
+    z-index:10;
+
+}
+
+#birthdayPage.active{
+
+    display:flex;
+
+}
+
+/*==============================
+STARS
+==============================*/
+
+#stars{
+
+    position:fixed;
+
+    inset:0;
+
+    background-image:
+    radial-gradient(white 1px,transparent 1px);
+
+    background-size:35px 35px;
+
+    opacity:.35;
+
+    animation:starsMove 120s linear infinite;
+
+}
+
+@keyframes starsMove{
+
+0%{
+
+transform:translateY(0);
+
+}
+
+100%{
+
+transform:translateY(-1000px);
+
+}
+
+}
+
+/*==============================
+CONTENT
+==============================*/
+
+.content{
+    position:relative;
+    z-index:2;
+    text-align:center;
+    max-width:900px;
+    width:100%;
+    margin:auto;
+    padding:20px;
+}
+
+.content h1{
+
+    font-size:78px;
+
+    color:#ff5ea8;
+
+    text-shadow:
+
+    0 0 10px #ff5ea8,
+
+    0 0 30px #ff5ea8,
+
+    0 0 60px #ff5ea8;
+
+}
+
+.content h1 span{
+
+    display:block;
+
+    margin-top:15px;
+
+}
+
+#birthdayMessage{
+
+    margin-top:35px;
+
+    font-size:24px;
+
+    line-height:42px;
+
+    color:white;
+
+}
+/*==============================
+PHOTO
+==============================*/
+
+.gallery{
+
+margin-top:45px;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+}
+
+.gallery img{
+
+width:300px;
+max-width:90%;
+
+height:420px;
+
+object-fit:cover;
+
+border-radius:20px;
+
+border:4px solid #ff5ea8;
+
+box-shadow:0 0 20px #ff5ea8;
+
+}
+
+/*==============================
+BUTTON
+==============================*/
+
+#giftButton{
+
+margin-top:40px;
+
+padding:18px 45px;
+
+border:none;
+
+border-radius:50px;
+
+background:#ff5ea8;
+
+color:white;
+
+font-size:22px;
+
+cursor:pointer;
+
+transition:.4s;
+
+box-shadow:
+0 0 15px #ff5ea8,
+0 0 35px rgba(255,94,168,.5);
+
+}
+
+#giftButton:hover{
+
+transform:scale(1.08);
+
+box-shadow:
+0 0 25px #ff5ea8,
+0 0 60px #ff5ea8;
+
+}
+
+/*==============================
+HEART
+==============================*/
+
+.heart{
+
+position:fixed;
+
+bottom:-50px;
+
+pointer-events:none;
+
+animation:heartFloat linear forwards;
+
+z-index:999;
+
+}
+
+@keyframes heartFloat{
+
+0%{
+
+transform:translateY(0) scale(.5);
+
+opacity:1;
+
+}
+
+100%{
+
+transform:translateY(-120vh) scale(1.8);
+
+opacity:0;
+
+}
+
+}
+
+/*==============================
+GLITCH
+==============================*/
+
+.glitch{
+
+animation:glitch .15s linear infinite;
+
+}
+
+@keyframes glitch{
+
+0%{
+
+transform:translate(3px,-3px);
+
+}
+
+25%{
+
+transform:translate(-3px,3px);
+
+}
+
+50%{
+
+transform:translate(3px,3px);
+
+}
+
+75%{
+
+transform:translate(-3px,-3px);
+
+}
+
+100%{
+
+transform:translate(0);
+
+}
+
+}
+
+/*==============================
+FADE
+==============================*/
+
+.fade{
+
+animation:fade .8s;
+
+}
+
+@keyframes fade{
+
+from{
+
+opacity:0;
+
+transform:translateY(30px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+/*==============================
+RESPONSIVE
+==============================*/
+
+@media(max-width:768px){
+
+.terminal-window{
+
+min-height:360px;
+
+}
+
+#terminalText{
+
+font-size:17px;
+
+line-height:30px;
+
+}
+
+.content h1{
+
+font-size:46px;
+
+}
+
+#birthdayMessage{
+
+font-size:18px;
+
+line-height:30px;
+
+padding:0 20px;
+
+}
+
+.gallery img{
+
+width:220px;
+
+height:300px;
+
+}
+
+#giftButton{
+
+font-size:18px;
+
+padding:14px 30px;
+
+}
+
+}
+/*==============================
+LETTER
+==============================*/
+
+#letter{
+
+display:none;
+
+margin-top:40px;
+
+width:700px;
+
+max-width:90%;
+
+background:rgba(255,255,255,.08);
+
+backdrop-filter:blur(12px);
+
+padding:30px;
+
+border-radius:20px;
+
+border:2px solid rgba(255,255,255,.15);
+
+box-shadow:0 0 25px rgba(255,94,168,.3);
+
+animation:fade .8s;
+
+}
+
+#letter h2{
+
+color:#ff8fc7;
+
+margin-bottom:20px;
+
+font-size:32px;
+
+}
+
+#letterText{
+
+white-space:pre-line;
+
+font-size:20px;
+
+line-height:38px;
+
+color:white;
+
+}
+/*==============================
+PARTICLES
+==============================*/
+
+#particles{
+
+position:fixed;
+
+inset:0;
+
+overflow:hidden;
+
+pointer-events:none;
+
+z-index:1;
+
+}
+
+.particle{
+
+position:absolute;
+
+width:6px;
+
+height:6px;
+
+border-radius:50%;
+
+background:#ff7db9;
+
+box-shadow:
+0 0 10px #ff7db9,
+0 0 20px #ff7db9;
+
+animation:particleMove linear forwards;
+
+opacity:.8;
+
+}
+
+@keyframes particleMove{
+
+0%{
+
+transform:translateY(100vh) scale(.5);
+
+opacity:0;
+
+}
+
+20%{
+
+opacity:1;
+
+}
+
+100%{
+
+transform:translateY(-120vh) scale(1.6);
+
+opacity:0;
+
+}
+
+}
+html,body{
+
+overflow-x:hidden;
+
+}
